@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一盞清茶悟人生｜茶道文化與梨山茶韻</title>
+<meta name="description" content="從神農嚐百草到陸羽《茶經》，從六大茶類到台灣梨山高山茶——一場以口語驅動 AI 共創的茶道文化之旅。">
+<link rel="stylesheet" href="tea.css">
+<style>
+/* HERO */
+.hero{position:relative;min-height:calc(100vh - 72px);padding:0;overflow:hidden;display:flex}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.08) translateX(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,238,227,.92) 0%,rgba(243,238,227,.8) 45%,transparent 70%),linear-gradient(0deg,var(--paper) 0%,transparent 22%)}
+.hero .wrap{position:relative;z-index:2;display:flex;gap:56px;align-items:flex-start;width:100%;padding-top:64px;padding-bottom:64px}
+.v-title{writing-mode:vertical-rl;font-family:var(--display);font-weight:700;color:#211E1B;position:relative;flex:none}
+.v-title>span{display:block}
+.v-title .l1{font-size:clamp(52px,6vw,84px);letter-spacing:.1em;line-height:1.2}
+.v-title .l2{font-size:clamp(28px,3vw,38px);letter-spacing:.3em;line-height:1.3;color:#4B4640;padding-top:3.4em;margin-left:.3em}
+.v-title .seal{width:58px;height:58px;font-size:22px;margin-top:22px;writing-mode:vertical-rl}
+.v-title>.seal{display:grid}
+.hero-copy{max-width:500px;margin-top:auto;color:#211E1B;background:rgba(250,246,238,.95);border:1px solid rgba(33,30,27,.22);padding:30px 34px 34px;box-shadow:0 18px 40px -22px rgba(40,30,20,.45)}
+.hero-copy .kicker{color:#A3302A}
+.hero-copy p{font-size:22px;color:#2A2622;margin-bottom:28px}
+.hero-copy .btn{border-color:#211E1B;color:#211E1B}
+.hero-copy .btn:hover{background:#211E1B;color:#F3EEE3}
+.hero-copy .btn.red{color:#FFF8EE;background:#A3302A;border-color:#A3302A}
+.hero-copy .row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* HISTORY — horizontal scroll scroll */
+.scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:0;overflow-x:auto;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:48px;scroll-snap-type:x mandatory}
+.era{padding:36px 30px 40px;border-right:1px solid var(--line);scroll-snap-align:start;position:relative}
+.era:last-child{border-right:0}
+.era .yr{font-family:var(--display);font-size:22px;color:var(--seal-ink);letter-spacing:.12em}
+.era .name{font-family:var(--display);font-size:36px;letter-spacing:.12em;margin:8px 0 14px;writing-mode:horizontal-tb}
+.era p{font-size:20px;color:var(--ink-2);line-height:1.8}
+.era.key{background:var(--paper-2)}
+.era.key .name::after{content:"茶經";margin-left:12px;font-size:20px;color:#F6EEE2;background:var(--seal);padding:2px 8px;vertical-align:middle;letter-spacing:.2em}
+
+/* SIX TEAS */
+.six-head{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
+.spectrum{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px}
+.tea-card{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 10px 26px;border:1px solid var(--line);
+  background:var(--paper-2);transition:transform .2s,border-color .2s}
+.tea-card:hover{transform:translateY(-4px);border-color:var(--ink)}
+.tea-card[aria-expanded="true"]{border-color:var(--seal);box-shadow:inset 0 -4px 0 var(--seal)}
+.tea-card:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.cup{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.55),transparent 38%),var(--c);
+  box-shadow:0 0 0 7px #FBF8F1,0 0 0 8px var(--line),inset 0 -8px 16px rgba(0,0,0,.12)}
+.tea-card b{font-family:var(--display);font-size:28px;letter-spacing:.15em;font-weight:700}
+.tea-card span{font-size:20px;color:var(--mist)}
+.tea-detail{margin-top:22px;border:1px solid var(--ink);padding:34px 40px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:28px 44px;align-items:start;background:var(--paper)}
+.tea-detail .big{font-family:var(--display);font-size:56px;line-height:1;writing-mode:vertical-rl;letter-spacing:.15em;color:var(--seal-ink);grid-row:span 2}
+.tea-detail dt{font-size:20px;color:var(--mist);letter-spacing:.2em}
+.tea-detail dd{font-size:22px;margin-top:4px}
+.tea-detail .note{grid-column:2 / -1;font-size:21px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:18px}
+
+/* LISHAN */
+.lishan{background:#263F34;color:#F6F1E6}
+.lishan h2{color:#FFFDF7}
+.lishan .kicker{color:#F3CF95}
+.lishan-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+.lishan figure img{border:10px solid #F6F1E6;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.lishan figure figcaption{font-size:20px;margin-top:14px;color:#E9E3D4}
+.lishan .intro{font-size:22px;color:#F6F1E6}
+.facts{list-style:none;margin-top:34px;display:grid;gap:14px}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;padding:22px 26px;background:#F7F2E7;border-left:6px solid #D9A25A}
+.facts .k{font-family:var(--display);font-size:30px;font-weight:700;color:#263F34;letter-spacing:.1em}
+.facts p{font-size:21px;color:#2A2622;line-height:1.75}
+.quote{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);letter-spacing:.12em;margin-top:44px;line-height:1.5;color:#FFFDF7}
+
+/* MASTER TEASER */
+.master{display:grid;grid-template-columns:420px 1fr;gap:72px;align-items:center}
+.master .photo{position:relative}
+.master .photo img{aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%;filter:saturate(.92)}
+.master .photo .seal{position:absolute;right:-22px;bottom:34px;width:68px;height:68px;font-size:24px}
+.master .name{font-family:var(--display);font-size:clamp(52px,6vw,80px);letter-spacing:.18em;line-height:1.1}
+.master .name small{display:block;font-size:24px;color:var(--amber);letter-spacing:.25em;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.tags span{font-size:20px;border:1px solid var(--line);padding:4px 14px}
+
+/* SONGS */
+.songs{background:var(--paper-2)}
+.song-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.song{background:var(--paper);border:1px solid var(--line);padding:44px 40px 40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.song .no{position:absolute;right:28px;top:10px;font-family:var(--display);font-size:120px;line-height:1;color:var(--line)}
+.song .ver{font-size:20px;letter-spacing:.3em;color:var(--seal-ink)}
+.song h3{font-size:40px;margin:8px 0 6px}
+.song .style{font-size:20px;color:var(--mist);margin-bottom:22px}
+.song blockquote{font-family:var(--display);font-size:24px;line-height:2;border-left:3px solid var(--amber);padding-left:22px;margin-bottom:30px;flex:1}
+.song.light blockquote{border-color:var(--tea)}
+.suno{margin:0 0 26px}
+.suno iframe{display:block;width:100%;height:240px;border:0;border-radius:6px;background:#1b1d2c}
+.suno-link{display:inline-block;font-size:20px;margin-top:8px;color:var(--ink-2)}
+/* SHOWCASE */
+.show-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;margin-top:48px;align-items:start}
+.show-card{border:1px solid var(--line);background:var(--paper-2);padding:18px 18px 24px}
+.show-card img,.show-card video{width:100%;display:block;background:#000}
+.show-card video{aspect-ratio:9/16;max-height:78vh;object-fit:contain;margin:0 auto}
+.show-card h3{margin:20px 6px 6px}
+.show-card p{font-size:20px;color:var(--ink-2);margin:0 6px}
+.badge{display:inline-block;font-size:20px;letter-spacing:.15em;background:var(--ink);color:var(--paper);padding:2px 12px;margin:0 6px}
+@media (max-width:1000px){.show-grid{grid-template-columns:1fr}.show-card video{max-height:none;max-width:420px}}
+@media (max-width:1000px){
+  .spectrum{grid-template-columns:repeat(3,1fr)}
+  .six-head,.lishan-grid,.master,.song-grid{grid-template-columns:1fr;gap:40px}
+  .master .photo{max-width:420px}
+  .tea-detail{grid-template-columns:auto 1fr}
+  .tea-detail .note{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .hero .wrap{flex-direction:column;gap:28px}
+  .hero::after{background:linear-gradient(180deg,rgba(243,238,227,.85) 0%,rgba(243,238,227,.4) 50%,var(--paper) 100%)}
+  .v-title .l1{font-size:46px}.v-title .l2{font-size:28px;padding-top:1.6em}
+  .spectrum{grid-template-columns:repeat(2,1fr)}
+  .tea-detail{padding:26px 22px;gap:20px}
+  .tea-detail .big{font-size:44px}
+  .song{padding:36px 24px}
+  .facts li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="主選單">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal" aria-hidden="true">茶韻</span>梨山茶韻</a>
+    <ul>
+      <li><a href="#history">茶道源流</a></li>
+      <li><a href="#six">六大茶類</a></li>
+      <li><a href="#lishan">梨山茶</a></li>
+      <li><a href="#songs">主題曲</a></li>
+      <li><a href="#showcase">課堂成果</a></li>
+      <li><a href="master.html">翠濤藝研・郁慧老師</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <img class="bg ink-img" src="img/hero.webp" alt="水墨畫：雲霧繚繞的梨山高山茶園">
+  <div class="wrap">
+    <h1 class="v-title" aria-label="一盞清茶悟人生，水墨梨山會知音">
+      <span class="l1">一盞清茶悟人生</span>
+      <span class="l2">水墨梨山會知音</span>
+      <span class="seal" aria-hidden="true">梨山</span>
+    </h1>
+    <div class="hero-copy">
+      <div class="kicker">茶道文化 × 口語共創</div>
+      <p>從神農嚐百草，到陸羽寫下《茶經》；從六大茶類，到雲霧裡的台灣梨山茶。這一頁，是我們用一段四十分鐘的現場講話，和 AI 一起寫成的茶事。</p>
+      <div class="row">
+        <a class="btn red" href="#history">入席品茗</a>
+        <a class="btn" href="#songs">聆聽主題曲</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="history">
+  <div class="wrap">
+    <div class="kicker">壹・茶道源流</div>
+    <h2>五千年，從一片葉子開始</h2>
+    <p class="lead">茶在中國，先是藥，後是飲，最後成了一種修養。橫向展卷，一路讀到今天的台灣高山。</p>
+    <div class="scroll" tabindex="0" aria-label="茶道歷史時間軸，可橫向捲動">
+      <article class="era">
+        <div class="yr">約西元前 2737 年・傳說</div>
+        <div class="name">神農</div>
+        <p>相傳神農氏嚐百草，日遇七十二毒，得茶而解。茶由此走進人的生活，最早是一味藥。</p>
+      </article>
+      <article class="era">
+        <div class="yr">漢・魏晉・南北朝</div>
+        <div class="name">文人隱士</div>
+        <p>茶由藥用轉為日常煮飲，在文人墨客與山林隱士的起居裡，慢慢養出修身養性的雛形。</p>
+      </article>
+      <article class="era key">
+        <div class="yr">唐・西元八世紀</div>
+        <div class="name">陸羽</div>
+        <p>茶聖陸羽寫成世界第一部茶學專著《茶經》，系統整理茶之源、之具、之造、之煮、之飲，茶自此成「道」。</p>
+      </article>
+      <article class="era">
+        <div class="yr">宋・明</div>
+        <div class="name">點茶・瀹茶</div>
+        <p>宋人點茶、鬥茶，講究湯花；明代改以散茶沖泡，紫砂壺興起，奠定今日功夫茶的樣貌。</p>
+      </article>
+      <article class="era">
+        <div class="yr">今日・台灣</div>
+        <div class="name">高山烏龍</div>
+        <p>台灣把烏龍茶帶上了雲霧之中的高山，梨山、大禹嶺、杉林溪……山越高，茶越清。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="six" style="padding-top:40px">
+  <div class="wrap">
+    <div class="six-head">
+      <div>
+        <div class="kicker">貳・六大茶類</div>
+        <h2>同一片葉，六種性情</h2>
+      </div>
+      <p class="lead">差別在於「發酵」的程度與工序。點一下茶湯，看看它的脾氣與沖泡水溫。</p>
+    </div>
+    <div class="spectrum" role="group" aria-label="六大茶類">
+      <button class="tea-card" data-i="0" aria-expanded="true" aria-controls="tea-detail"><i class="cup" style="--c:#C9CF7A"></i><b>綠茶</b><span>不發酵</span></button>
+      <button class="tea-card" data-i="1" aria-expanded="false" aria-controls="tea-detail"><i class="cup" style="--c:#EADBA0"></i><b>白茶</b><span>微發酵</span></button>
+      <button class="tea-card" data-i="2" aria-expanded="false" aria-controls="tea-detail"><i class="cup" style="--c:#E2BE52"></i><b>黃茶</b><span>輕發酵</span></button>
+      <button class="tea-card" data-i="3" aria-expanded="false" aria-controls="tea-detail"><i class="cup" style="--c:#E0A43A"></i><b>烏龍</b><span>半發酵</span></button>
+      <button class="tea-card" data-i="4" aria-expanded="false" aria-controls="tea-detail"><i class="cup" style="--c:#C4471F"></i><b>紅茶</b><span>全發酵</span></button>
+      <button class="tea-card" data-i="5" aria-expanded="false" aria-controls="tea-detail"><i class="cup" style="--c:#6B3A1E"></i><b>黑茶</b><span>後發酵</span></button>
+    </div>
+    <div class="tea-detail" id="tea-detail" aria-live="polite">
+      <div class="big" id="td-name">綠茶</div>
+      <div><dt>發酵程度</dt><dd id="td-f">不發酵</dd></div>
+      <div><dt>代表香氣</dt><dd id="td-a">鮮爽、豆香、清甜</dd></div>
+      <div><dt>建議水溫</dt><dd id="td-t">80–85°C</dd></div>
+      <p class="note" id="td-n">保留最多茶多酚，湯色碧綠清澄。代表：西湖龍井、碧螺春、三峽碧螺春。</p>
+    </div>
+  </div>
+</section>
+
+<section id="lishan" class="lishan">
+  <div class="wrap lishan-grid">
+    <figure>
+      <img class="ink-img" src="img/leaves.webp" alt="水墨畫：高山烏龍茶葉在金黃茶湯中舒展">
+      <figcaption>葉片厚實，三泡之後仍舒展如初。</figcaption>
+    </figure>
+    <div>
+      <div class="kicker">參・焦點特輯</div>
+      <h2>台灣梨山茶</h2>
+      <p class="intro">產自中央山脈梨山茶區，是台灣海拔最高的茶區之一。茶樹在冷涼與雲霧中慢慢長，把苦澀留在山下，把甜帶進杯裡。</p>
+      <ul class="facts">
+        <li><span class="k">雲霧</span><p>終年雲霧繚繞、日夜溫差大，茶葉生長緩慢，兒茶素降低，胺基酸與醣類得以累積。</p></li>
+        <li><span class="k">山頭氣</span><p>冷冽純淨的「冷礦味」，伴著高冷花果香與蜜香，是高山茶最被懷念的那一口。</p></li>
+        <li><span class="k">生津</span><p>茶湯蜜黃透亮，入口柔滑，兩頰自然生津，回甘綿長。</p></li>
+      </ul>
+      <p class="quote">水為茶之母，<br>山為茶之骨。</p>
+    </div>
+  </div>
+</section>
+
+<section id="master-intro">
+  <div class="wrap master">
+    <div class="photo">
+      <img src="img/portrait.jpg" alt="翠濤藝研主理人薛郁慧老師">
+      <span class="seal" aria-hidden="true">翠濤</span>
+    </div>
+    <div>
+      <div class="kicker">肆・今日示範茶師</div>
+      <div class="name"><small>翠濤藝研 主理人</small>薛郁慧</div>
+      <div class="tags"><span>茶文化活動規劃專家</span><span>高級茶藝師</span><span>高級評茶員</span><span>高山特色茶專家</span></div>
+      <p class="lead">「以茶為橋，讓關係到位，讓合作自然發生。」今天這幾壺梨山茶，就是郁慧老師親手泡的。</p>
+      <p style="margin-top:32px"><a class="btn red" href="master.html">認識郁慧老師 →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="songs" class="songs">
+  <div class="wrap">
+    <div class="kicker">伍・課堂共創主題曲</div>
+    <h2>一句接一句，接成兩首歌</h2>
+    <p class="lead">「水為茶之母」「爺爺泡的茶」「二盞清腦又提神」「茶喝多了會頻尿」——全是今天台下同學隨口說出的句子。一首古風，一首輕快。現在已經用 AI 唱出來了，按下播放鍵就能聽。</p>
+    <div class="song-grid">
+      <article class="song">
+        <span class="no" aria-hidden="true">壹</span>
+        <div class="ver">古風國樂版</div>
+        <h3>一盞清茶悟人生</h3>
+        <div class="style">中國風抒情・古箏 琵琶 竹笛 二胡・男女對唱・約 72 BPM</div>
+        <blockquote>一盞清茶悟人生　先苦後甘是流年<br>二盞清腦又提神　入口生津到舌尖</blockquote>
+        <div class="suno"><iframe src="https://suno.com/embed/3f48d947-3978-44c5-9a5b-11a2a40fb4bc" title="播放《一盞清茶悟人生》" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="suno-link" href="https://suno.com/song/3f48d947-3978-44c5-9a5b-11a2a40fb4bc" target="_blank" rel="noopener">在 Suno 開啟 ↗</a></div><a class="btn red" href="song-guofeng.html">完整歌詞與曲風 →</a>
+      </article>
+      <article class="song light">
+        <span class="no" aria-hidden="true">貳</span>
+        <div class="ver">輕快趣味版</div>
+        <h3>茶多賽神仙</h3><div class="style" style="margin:-4px 0 6px">Suno 成曲名：《三杯下肚往外跑》</div>
+        <div class="style">輕快民謠流行・烏克麗麗 拍手 木魚・全班大合唱・約 116 BPM</div>
+        <blockquote>報告教練　我要先去報到<br>茶喝太多　真的會頻尿</blockquote>
+        <div class="suno"><iframe src="https://suno.com/embed/870e9a7d-2420-4efa-ab24-ddcb67e81983" title="播放《三杯下肚往外跑》" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="suno-link" href="https://suno.com/song/870e9a7d-2420-4efa-ab24-ddcb67e81983" target="_blank" rel="noopener">在 Suno 開啟 ↗</a></div><a class="btn" href="song-qingkuai.html">完整歌詞與曲風 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="showcase">
+  <div class="wrap">
+    <div class="kicker">陸・課堂成果展</div>
+    <h2>今天我們用 AI 做出了什麼</h2>
+    <p class="lead">從一段手機錄音開始：網頁、兩首歌、一張換裝合照、一支動畫短片，全是這堂課現場生成的。</p>
+    <div class="show-grid">
+      <figure class="show-card">
+        <a href="media/gala-photo.webp" target="_blank" rel="noopener" title="點擊看大圖"><img src="media/gala-photo.webp" alt="課堂全體合照：AI 將大家的便服換成西裝與晚禮服"></a>
+        <figcaption><h3>一句話，全班換上晚禮服</h3><p>大家今天穿得很隨意，請 AI 把合照裡每個人換成西裝、旗袍與晚禮服——表情、位置、場景都沒變。</p></figcaption>
+      </figure>
+      <figure class="show-card">
+        <video controls playsinline preload="none" poster="media/why-verbose-poster.webp" src="media/why-verbose.mp4" aria-label="AI 動畫短片：為什麼對 AI 越囉唆越好？"></video>
+        <figcaption><h3>為什麼對 AI 越囉唆越好？</h3><p>只說「做一個茶的網頁」，AI 可能做成手搖飲加盟網；把陸羽、神農、梨山茶、水溫都講清楚，它才做得出今天這個網頁。約 1 分 13 秒。</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>一盞清茶悟人生</h4>
+      <p>本頁由 AI 語音創客工作坊現場共創：講者以手機錄下約四十分鐘的口語講解與學員接龍，交由 AI 整理成企劃書，再生成網頁與歌詞。茶的知識請以權威典籍與茶業改良場資料再行查證。</p>
+    </div>
+    <div>
+      <h4>延伸</h4>
+      <p><a href="master.html">翠濤藝研・薛郁慧老師</a><br><a href="song-guofeng.html">《一盞清茶悟人生》歌詞</a><br><a href="song-qingkuai.html">《茶多賽神仙》歌詞</a><br>零基礎學 AI 學習社群</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const TEAS=[
+ ["綠茶","不發酵","鮮爽、豆香、清甜","80–85°C","保留最多茶多酚，湯色碧綠清澄。代表：西湖龍井、碧螺春、三峽碧螺春。"],
+ ["白茶","微發酵","毫香、清甜、淡雅","85–90°C","採摘後自然萎凋乾燥，工藝最樸素，越陳越有蜜韻。代表：白毫銀針、白牡丹。"],
+ ["黃茶","輕發酵","甜熟、玉米香、醇和","80–85°C","多一道「悶黃」工序，香氣幽雅、滋味醇厚。代表：君山銀針、蒙頂黃芽。"],
+ ["烏龍","半發酵","花香、果香、蜜香","90–100°C","兼有綠茶的清香與紅茶的醇厚，功夫茶的主角。代表：梨山茶、凍頂烏龍、鐵觀音、東方美人。"],
+ ["紅茶","全發酵","蜜糖香、果香、熟甜","90–95°C","湯色紅豔明澈，滋味濃純甘甜。代表：日月潭紅玉、祁門紅茶、正山小種。"],
+ ["黑茶","後發酵","陳香、木香、棗香","95–100°C","經渥堆發酵，茶性溫和，湯色橙黃至深褐，歲月越久越醇。代表：普洱熟茶、六堡茶。"]
+];
+const cards=document.querySelectorAll('.tea-card');
+cards.forEach(c=>c.addEventListener('click',()=>{
+  const t=TEAS[c.dataset.i];
+  cards.forEach(x=>x.setAttribute('aria-expanded',x===c));
+  ['td-name','td-f','td-a','td-t','td-n'].forEach((id,k)=>document.getElementById(id).textContent=t[k]);
+}));
+</script>
+</body>
+</html>

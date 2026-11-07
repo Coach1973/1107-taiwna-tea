@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翠濤藝研｜薛郁慧 茶文化活動規劃專家</title>
+<meta name="description" content="翠濤藝研主理人薛郁慧：茶文化活動規劃、企業內訓、茶藝教學與臺灣特色茶。以茶為橋，讓關係到位，讓合作自然發生。">
+<link rel="stylesheet" href="tea.css">
+<style>
+.m-hero{padding:80px 0 100px;position:relative;overflow:hidden}
+.m-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.brandline{font-family:var(--display);font-size:clamp(44px,5vw,64px);letter-spacing:.32em;line-height:1.1;color:var(--tea)}
+.motto{font-size:22px;letter-spacing:.18em;color:var(--ink-2);margin:14px 0 46px}
+.mname{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.mname h1{font-family:var(--display);font-weight:700;font-size:clamp(80px,10vw,140px);letter-spacing:.12em;line-height:1}
+.mname .en{font-family:'Brush Script MT','Snell Roundhand',cursive;font-style:italic;font-size:40px;color:var(--amber);line-height:1.1;padding-bottom:10px}
+.titles{margin-top:30px;font-family:var(--display);font-size:30px;letter-spacing:.12em;line-height:1.6}
+.titles .t1{color:var(--seal-ink)}
+.trio{display:inline-flex;gap:18px;margin-top:22px;font-size:22px;letter-spacing:.2em;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.trio i{font-style:normal;color:var(--amber)}
+.m-photo{position:relative;justify-self:end}
+.m-photo img{width:min(440px,100%);aspect-ratio:644/960;object-fit:cover;box-shadow:0 40px 70px -40px rgba(60,40,20,.45)}
+.m-photo .vert{position:absolute;left:-74px;top:10px;writing-mode:vertical-rl;font-family:var(--display);font-size:22px;letter-spacing:.3em;line-height:1.8;color:var(--ink-2);display:flex;gap:6px}
+.m-photo .seal{position:absolute;right:-20px;bottom:40px;width:76px;height:76px;font-size:26px}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink)}
+.skill{padding:40px 36px 44px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:76px 1fr;gap:22px}
+.skill:nth-child(odd){border-right:1px solid var(--line)}
+.skill:nth-child(even){padding-left:36px}
+.skill .n{font-family:var(--display);font-size:56px;color:var(--seal-ink);line-height:1}
+.skill p{font-size:21px;color:var(--ink-2)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.cv{list-style:none;counter-reset:cv}
+.cv li{padding:16px 0 16px 46px;border-bottom:1px dashed var(--line);position:relative;font-size:21px}
+.cv li::before{content:"";position:absolute;left:6px;top:28px;width:16px;height:16px;background:var(--tea);transform:rotate(45deg);border-radius:0 60% 0 60%}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 18px;margin-top:20px}
+.cups div{text-align:center;font-family:var(--display);font-size:22px;letter-spacing:.08em}
+.cups i{display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.55),transparent 38%),var(--c);box-shadow:0 0 0 7px #FBF8F1,0 0 0 8px var(--line),inset 0 -8px 16px rgba(0,0,0,.12)}
+.teaset{margin-top:34px;border:1px solid var(--line)}
+
+.adv{background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme: dark){.adv{background:#0B0A08;color:#EDE6D6}}
+.adv .kicker{color:#E7A85F}
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px}
+.adv-grid div{padding:10px 30px 10px 0;border-left:1px solid rgba(243,238,227,.2);padding-left:28px}
+.adv-grid div:first-child{border-left:0;padding-left:0}
+.adv-grid h3{color:#F0C48A;font-size:30px}
+.adv-grid p{font-size:21px;color:#D9D1C1}
+
+.cta{text-align:center;padding:130px 0}
+.cta .big{font-family:var(--display);font-size:clamp(40px,5.6vw,72px);letter-spacing:.14em;line-height:1.3}
+.cta .big em{font-style:normal;color:var(--seal-ink)}
+.cta p{font-size:24px;letter-spacing:.3em;color:var(--ink-2);margin:20px 0 40px}
+
+@media (max-width:1000px){
+  .m-hero .wrap,.split{grid-template-columns:1fr;gap:56px}
+  .m-photo{justify-self:start;margin-left:74px}
+  .adv-grid{grid-template-columns:1fr 1fr;gap:36px 0}
+  .adv-grid div:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:760px){
+  .skills{grid-template-columns:1fr}
+  .skill,.skill:nth-child(even){padding:30px 0;border-right:0}
+  .m-photo{margin-left:0}.m-photo .vert{display:none}
+  .adv-grid{grid-template-columns:1fr}
+  .adv-grid div{border-left:0;padding-left:0}
+  .cups{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="主選單">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal" aria-hidden="true">茶韻</span>梨山茶韻</a>
+    <ul>
+      <li><a href="index.html#history">茶道源流</a></li>
+      <li><a href="index.html#six">六大茶類</a></li>
+      <li><a href="index.html#lishan">梨山茶</a></li>
+      <li><a href="index.html#songs">主題曲</a></li>
+      <li><a href="master.html" aria-current="page">翠濤藝研・郁慧老師</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="m-hero">
+  <div class="wrap">
+    <div>
+      <div class="brandline">翠濤藝研</div>
+      <p class="motto">以茶為橋，讓關係到位，讓合作自然發生</p>
+      <div class="mname"><h1>薛郁慧</h1><span class="en" lang="en">Hsueh Yu-Hui</span></div>
+      <div class="titles"><span class="t1">翠濤藝研 主理人</span><br>茶文化活動規劃專家</div>
+      <div class="trio"><span>茶文化</span><i>×</i><span>商務交流</span><i>×</i><span>生活美學</span></div>
+    </div>
+    <div class="m-photo">
+      <div class="vert" aria-label="茶文化推廣者、企業講座策劃人、生活美學實踐者、高山特色茶專家"><span>茶文化推廣者</span><span>企業講座策劃人</span><span>生活美學實踐者</span></div>
+      <img src="img/portrait.jpg" alt="薛郁慧老師肖像">
+      <span class="seal" aria-hidden="true">郁慧</span>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="kicker">我的專長</div>
+    <h2>四件事，都從一杯茶開始</h2>
+    <div class="skills">
+      <div class="skill"><span class="n">壹</span><div><h3>茶文化活動規劃</h3><p>茶會活動／企業內訓／品牌活動／VIP 客戶活動</p></div></div>
+      <div class="skill"><span class="n">貳</span><div><h3>跨界整合與美學設計</h3><p>結合美學、空間、花藝與不同專業，打造有質感的體驗</p></div></div>
+      <div class="skill"><span class="n">參</span><div><h3>茶藝教學與人才培育</h3><p>常態課程／主題課程，培養優質茶藝師與茶文化推廣者</p></div></div>
+      <div class="skill"><span class="n">肆</span><div><h3>商務人脈與資源整合</h3><p>BNI 商務關係經營者，連結人脈，創造合作價值</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">專業經歷</div>
+      <h2>學有所本</h2>
+      <ul class="cv">
+        <li>農委會茶業改良場 茶葉感官品評中級認證</li>
+        <li>中華國際無我茶會 指導教師</li>
+        <li>中華花藝文教基金會 特約教室指導教授</li>
+        <li>中國國家職業資格證：高級茶藝師</li>
+        <li>中國國家職業資格證：高級評茶員</li>
+        <li>中華茶藝聯合促進會 第十二屆常務理事</li>
+        <li>台南市茶藝促進會 第九屆理事長</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">臺灣特色茶銷售</div>
+      <h2>嚴選好茶，用心推薦</h2>
+      <div class="cups">
+        <div><i style="--c:#E3D27A"></i>高山茶</div>
+        <div><i style="--c:#E7BE4E"></i>凍頂烏龍</div>
+        <div><i style="--c:#E6A83C"></i>蜜香烏龍</div>
+        <div><i style="--c:#D88E2E"></i>鐵觀音</div>
+        <div><i style="--c:#D2622A"></i>紅烏龍</div>
+        <div><i style="--c:#B8331E"></i>日月潭紅茶</div>
+      </div>
+      <img class="teaset" src="img/master-teaset.webp" alt="郁慧老師的茶席：朱泥壺、白瓷杯與茶盤">
+    </div>
+  </div>
+</section>
+
+<section class="adv">
+  <div class="wrap">
+    <div class="kicker">我的核心優勢</div>
+    <h2>好茶之外，還有好的安排</h2>
+    <div class="adv-grid">
+      <div><h3>專業扎實沉穩</h3><p>高山茶園直採來源，堅持品質與風味。</p></div>
+      <div><h3>活動規劃力</h3><p>客製化設計體驗，讓活動更有價值。</p></div>
+      <div><h3>資源連結力</h3><p>BNI 引薦合作，拓展人脈與商機。</p></div>
+      <div><h3>美學生活力</h3><p>茶席美學 × 品味生活，讓日常更有溫度。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="big">商務有品味，<br><em>活動找郁慧！</em></div>
+    <p>以茶連結關係，以活動創造價值</p>
+    <a class="btn red" href="index.html#songs">聽聽今天的茶歌 →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>翠濤藝研</h4><p>主理人 薛郁慧｜茶會活動・企業內訓・品牌活動・茶藝教學・臺灣特色茶</p></div>
+    <div><h4>回到</h4><p><a href="index.html">一盞清茶悟人生 首頁</a></p></div>
+  </div>
+</footer>
+</body>
+</html>
